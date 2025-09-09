@@ -4,7 +4,7 @@ Here are some instructions on how to play our minesweeper game: (further files c
 
 
 
-Please have a look around the repository to view our code and image files. The documentation folder will have instruction on how to play this specific game and how it took us to get to this point! 
+Please have a look around the repository to view our code and image files. The documentation folder will have instruction on how to play this specific game and how it took us to get to this point!
 
 
 
@@ -12,5 +12,5 @@ Please have a look around the repository to view our code and image files. The d
 
 Best,
 
-Dustin, Colin, Riley, Hannah, Ryland
+Dustin, Colin, Riley, Hannah, Ryland, Jacob
 

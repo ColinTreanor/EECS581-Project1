@@ -6,11 +6,11 @@ Please have a look around the repository to view our code and image files. The d
 
 
 
-To start our minesweeper program, cd into the src folder and then type in "python3 main.py" (or python main.py if you have an older python version). If you use VS Code, press the play button to execute the program and there it goes!
+To start our minesweeper program, type in " src/python3 main.py" and press enter to execute the program and there it goes!
 
 
 
-Enjoy!
+Enjoy playing minesweeper!
 
 
 

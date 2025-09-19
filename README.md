@@ -6,7 +6,7 @@ Please have a look around the repository to view our code and image files. The d
 
 
 
-To start our minesweeper program, type in " src/python3 main.py" and press enter to execute the program and there it goes!
+To start our minesweeper program, type in "python3 src/main.py" and press enter to execute the program and there it goes!
 
 
 

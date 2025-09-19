@@ -1,4 +1,16 @@
-# header.py
+"""
+Functions:
+init_header -> load/scale header assets (images, fonts)
+draw_header -> render header (planks, wheel, compass, buoy count, timer, "NOW PLAYING")
+
+Inputs: 
+display size, header height, buoys left, start time, stopped state, elapsed time
+
+Outputs: 
+Header bar drawn on game surface
+
+Authors: Jacob Richards,    
+"""
 # Small helper that draws the nautical header at the top of the main surface.
 
 import pygame
@@ -39,11 +51,13 @@ def init_header(display_width: int, header_height: int):
     # --- fonts ---
     font_buoys = pygame.font.SysFont("arial", 36, bold=True)   # buoy count
     font_timer = pygame.font.SysFont("arial", 24, bold=True)   # timer
-    _FONTS = {"buoys": font_buoys, "timer": font_timer}
+    font_status = pygame.font.SysFont("arial", 28, bold=True)  # status text
+    _FONTS = {"buoys": font_buoys, "timer": font_timer, "status": font_status}
 
 
 def draw_header(surface: pygame.Surface, buoys_left: int, start_time: float,
-                display_width: int, header_height: int):
+                display_width: int, header_height: int, stopped, elapsedT,
+                now_playing=False):
     """Blit the header onto the given surface (top-left at 0,0)."""
     if _ASSETS is None:
         init_header(display_width, header_height)
@@ -58,6 +72,7 @@ def draw_header(surface: pygame.Surface, buoys_left: int, start_time: float,
 
     font_buoys = _FONTS["buoys"]
     font_timer = _FONTS["timer"]
+    font_status = _FONTS["status"]
 
     # Background
     surface.blit(planks, (0, 0))
@@ -75,7 +90,10 @@ def draw_header(surface: pygame.Surface, buoys_left: int, start_time: float,
     surface.blit(compass, (compass_x, compass_y))
 
     # Timer to the LEFT of the compass (with a soft shadow so it pops on wood)
-    elapsed = int(time.time() - start_time)
+    if not stopped:
+        elapsed = int(time.time() - start_time)
+    else:
+        elapsed = elapsedT  # keep it frozen
     t_img = font_timer.render(str(elapsed), True, WHITE)
     t_shadow = font_timer.render(str(elapsed), True, BLACK)
     tx = compass_x - 10 - t_img.get_width()
@@ -94,3 +112,10 @@ def draw_header(surface: pygame.Surface, buoys_left: int, start_time: float,
     by = header_height // 2 - b_img.get_height() // 2
     surface.blit(b_shadow, (bx + 1, by + 1))
     surface.blit(b_img, (bx, by))
+
+    # --- Add NOW PLAYING flashing text ---
+    if now_playing and not stopped:
+        elapsed_ms = pygame.time.get_ticks()
+        if (elapsed_ms // 500) % 2 == 0:  # blink every ~0.5s
+            status_img = font_status.render("NOW PLAYING", True, (255, 0, 0))
+            surface.blit(status_img, (display_width // 2 - status_img.get_width() // 2, 10))

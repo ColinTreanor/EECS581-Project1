@@ -1,16 +1,14 @@
 '''HEADER COMMENTS FOR THIS FILE:
 
-This file will display above our minesweeper game with number of buoys remaining and an elasped timer.
-
-It will act in conjuction with the main.py file to syndicate user activity and buoys remaining. Time will elapse when playing
-
 functions:
 planks_img, wheel_img, compass_img, buoy_img: these will import as a small image to be displayed
 header_height, window_width: This will display the header to the size of the minesweeper game
 
 inputs: display size, timer
-output: displaying the header, showing how many buoys user has remaining, time elapsed
-Author(s): Dustin Le (header comments author), Jacob Richards (code author)
+outputs: displaying the header, showing how many buoys user has remaining, time elapsed
+authors: Riley Anderson, Ryland Edwards, Jacob Richards, Dustin Le
+created: 9/20/2025 
+sources: 
 '''
 import pygame
 import sys

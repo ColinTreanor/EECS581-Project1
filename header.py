@@ -4,10 +4,12 @@ This file will display the header over our minesweeper game with number of buoys
 
 It will act in conjuction with the main.py file to indicate user activity and buoys remaining. Time will also be increasing when playing
 
-functions
+functions:
 planks_img, wheel_img, compass_img, buoy_img: these will import as a small image to be displayed on top!
-Every thing else is how this file is made into a header!
+header_height, window_width: This will display the header to the size of the minesweeper game
 
+inputs: display size, time elapsed, remaining buoys, 
+output: displaying the header with the appropriate files
 '''
 import pygame
 import sys

@@ -1,8 +1,13 @@
 '''HEADER COMMENTS FOR THIS FILE:
 
-This file will display the header over our minesweeper game with lives (buoys) and timer.
+This file will display the header over our minesweeper game with number of buoys remaining and an elasped timer.
 
-It will act in conjuction with the main.py file to indicate user activity and countdown buoys used or not. Tiem will also be ticking here too
+It will act in conjuction with the main.py file to indicate user activity and buoys remaining. Time will also be increasing when playing
+
+functions
+planks_img, wheel_img, compass_img, buoy_img: these will import as a small image to be displayed on top!
+Every thing else is how this file is made into a header!
+
 '''
 import pygame
 import sys
